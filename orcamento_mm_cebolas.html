@@ -65,6 +65,10 @@
       --gold-glow: rgba(245, 158, 11, 0.4);
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -140,6 +144,43 @@
     .bar-btn.primary-btn:hover {
       background: linear-gradient(135deg, var(--gold-bright) 0%, #FBBF24 100%);
       box-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    .bar-btn.pay-btn {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .bar-btn.pay-btn:hover {
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.5);
+      color: #064e3b;
+    }
+
+    .pay-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-bright) 100%);
+      color: #0f361f;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(232, 156, 49, 0.35);
+      transition: var(--transition);
+      margin-top: 10px;
+    }
+
+    .pay-header-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 25px rgba(232, 156, 49, 0.5);
+      background: linear-gradient(135deg, var(--gold-bright) 0%, #FBBF24 100%);
+      color: #0f361f;
     }
 
     /* Main Container Card */
@@ -1425,6 +1466,9 @@
 
   <!-- Floating Action Bar -->
   <div class="floating-bar">
+    <a href="#pagamento" class="bar-btn pay-btn">
+      <i class="fas fa-wallet"></i> Ir para Pagamento
+    </a>
     <button class="bar-btn primary-btn" onclick="window.print()">
       <i class="fas fa-print"></i> Imprimir / Salvar PDF
     </button>
@@ -1441,7 +1485,7 @@
       <div class="band-inner">
         <div class="brand">
           <div class="brand-mark-wrapper">
-            <img class="brand-mark" src="../frontend/Imgs/logo_M&M_arredondado.png" alt="Logo M&M Cebolas" onerror="this.src='../frontend/Imgs/logo_M&M.jpg'">
+            <img class="brand-mark" src="./logo.png" alt="Logo M&M Cebolas">
           </div>
           <div>
             <div class="brand-title">M&M Cebolas</div>
@@ -1454,7 +1498,10 @@
         <div class="doc-meta">
           <div class="doc-badge"><i class="fas fa-check-circle"></i> Entregue em Produção</div>
           <div class="doc-title">Orçamento nº 2026-07</div>
-          21 de julho de 2026 &nbsp;·&nbsp; Validade: 15 dias
+          <div>21 de julho de 2026 &nbsp;·&nbsp; Validade: 15 dias</div>
+          <a href="#pagamento" class="pay-header-btn">
+            <i class="fas fa-credit-card"></i> Formas de Pagamento
+          </a>
         </div>
       </div>
     </div>
@@ -1735,7 +1782,7 @@
       </section>
 
       <!-- Block 2: Payment Options -->
-      <section class="block">
+      <section class="block" id="pagamento">
         <div class="block-heading">
           <h2><i class="fas fa-wallet"></i> Formas de Pagamento — Desenvolvimento</h2>
           <span class="tag">Escolha uma opção</span>
