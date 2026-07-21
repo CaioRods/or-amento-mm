@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamento — Sistemas M&M Cebolas</title>
+  
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      /* Colors matching Main System with enhanced Golden Details */
+      --primary-green: #1A5632;
+      --primary-dark: #0f361f;
+      --primary-light: #2c854f;
+      --primary-glow: rgba(26, 86, 50, 0.2);
+      
+      --gold-main: #E89C31;
+      --gold-bright: #F59E0B;
+      --gold-deep: #B46C00;
+      --gold-light: #FFFBEB;
+      --gold-tint: #FEF3C7;
+      --gold-border: #FCD34D;
+      --gold-glow: rgba(232, 156, 49, 0.35);
+      
+      --bg-body: #f1f5f9;
+      --paper: #ffffff;
+      --paper-subtle: #f8fafc;
+      --ink-main: #0f172a;
+      --ink-soft: #475569;
+      --ink-muted: #64748b;
+      --border-color: #e2e8f0;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px -5px rgba(15, 54, 31, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 20px 45px -10px rgba(15, 54, 31, 0.16), 0 8px 20px rgba(232, 156, 49, 0.15);
+      --shadow-gold: 0 8px 25px rgba(232, 156, 49, 0.25);
+
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b140e;
+      --paper: #122117;
+      --paper-subtle: #182b1f;
+      --ink-main: #f8fafc;
+      --ink-soft: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --border-color: #233e2d;
+      
+      --gold-main: #F59E0B;
+      --gold-bright: #FBBF24;
+      --gold-deep: #F59E0B;
+      --gold-tint: rgba(245, 158, 11, 0.15);
+      --gold-border: rgba(245, 158, 11, 0.4);
+      --gold-glow: rgba(245, 158, 11, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(232, 156, 49, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(26, 86, 50, 0.1) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--ink-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 30px 16px 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floating Toolbar */
+    .floating-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 54, 31, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-main);
+      padding: 8px 16px;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3), 0 0 20px var(--gold-glow);
+      z-index: 999;
+      transition: var(--transition);
+    }
+
+    .floating-bar:hover {
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 30px var(--gold-glow);
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .bar-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .bar-btn:hover {
+      background: rgba(232, 156, 49, 0.25);
+      color: var(--gold-bright);
+    }
+
+    .bar-btn.primary-btn {
+      background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-bright) 100%);
+      color: #0f361f;
+      font-weight: 700;
+    }
+
+    .bar-btn.primary-btn:hover {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, #FBBF24 100%);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    /* Main Container Card */
+    .page-card {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    /* Golden Top Accent Bar */
+    .gold-top-stripe {
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary-green) 0%, var(--gold-main) 35%, var(--gold-bright) 65%, var(--primary-green) 100%);
+      box-shadow: 0 2px 10px var(--gold-glow);
+    }
+
+    /* Header Band */
+    .band {
+      position: relative;
+      background: radial-gradient(circle at 80% 20%, rgba(232, 156, 49, 0.35) 0%, transparent 60%),
+                  linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-green) 100%);
+      padding: 40px 48px 36px;
+      overflow: hidden;
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold-main);
+    }
+
+    .band::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .band-inner {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-mark-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-mark {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--gold-main);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 15px var(--gold-glow);
+      object-fit: cover;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(5deg) scale(1.05);
+      border-color: var(--gold-bright);
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-role {
+      color: var(--gold-bright);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .doc-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-bright) 100%);
+      color: #0f361f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .doc-meta .doc-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    /* Content Sheet */
+    .sheet {
+      padding: 40px 48px 56px;
+    }
+
+    /* Parties Section */
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 24px;
+      background: var(--paper-subtle);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--gold-main);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+      transition: var(--transition);
+    }
+
+    .parties:hover {
+      box-shadow: var(--shadow-md);
+      border-left-color: var(--gold-bright);
+    }
+
+    .party-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .party-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink-main);
+    }
+
+    .party-detail {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      margin-top: 3px;
+    }
+
+    .intro-box {
+      margin-bottom: 40px;
+      padding: 20px 24px;
+      background: var(--gold-tint);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      color: var(--ink-main);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 4px 15px rgba(232, 156, 49, 0.08);
+    }
+
+    .intro-icon {
+      color: var(--gold-deep);
+      font-size: 1.4rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Block Headings */
+    .block-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary-green);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .block-heading::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: var(--gold-main);
+      box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .block-heading h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] .block-heading h2 {
+      color: var(--gold-bright);
+    }
+
+    .block-heading .tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--gold-tint);
+      color: var(--gold-deep);
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* Systems Interactive Grid Showcase */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .system-card {
+      background: var(--paper);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 0;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .system-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-main);
+      box-shadow: var(--shadow-lg), 0 0 20px var(--gold-glow);
+    }
+
+    /* System Card Image Container */
+    .system-preview-box {
+      position: relative;
+      background: #0f172a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      cursor: pointer;
+    }
+
+    .system-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    }
+
+    .system-card:hover .system-preview-img {
+      transform: scale(1.06);
+      filter: brightness(0.85);
+    }
+
+    /* Hover Overlay & Action Link */
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 54, 31, 0.4) 0%, rgba(15, 23, 42, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      transition: var(--transition);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .system-preview-box:hover .preview-overlay {
+      opacity: 1;
+    }
+
+    .overlay-btn {
+      background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-bright) 100%);
+      color: #0f361f;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px var(--gold-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .system-preview-box:hover .overlay-btn {
+      transform: translateY(0);
+    }
+
+    .overlay-btn:hover {
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold-tint) 100%);
+      color: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    .overlay-hint {
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* System Card Content */
+    .system-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .system-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .system-title-link {
+      color: var(--ink-main);
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .system-title-link:hover {
+      color: var(--gold-deep);
+    }
+
+    .url-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      background: rgba(26, 86, 50, 0.08);
+      border: 1px solid rgba(26, 86, 50, 0.2);
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .url-badge {
+      color: var(--gold-bright);
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .url-badge:hover {
+      background: var(--gold-main);
+      color: #0f361f;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .system-desc {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .scope-badge {
+      color: var(--primary-light);
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .scope-badge {
+      color: var(--gold-bright);
+    }
+
+    .system-price-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .system-price-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .system-price-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-green);
+    }
+
+    [data-theme="dark"] .system-price-value {
+      color: var(--gold-bright);
+    }
+
+    /* Total Subtotal Row */
+    .subtotal-card {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-green) 100%);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 20px 28px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-md), 0 0 20px var(--gold-glow);
+      margin-top: 12px;
+    }
+
+    .subtotal-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-tint);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtotal-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Payment Options Section */
+    .pay-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .pay-card {
+      position: relative;
+      background: var(--paper-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .pay-card:hover {
+      transform: translateY(-50px);
+      transform: translateY(-4px);
+      border-color: var(--gold-main);
+      box-shadow: var(--shadow-md), 0 0 15px var(--gold-glow);
+    }
+
+    .pay-card.featured {
+      background: var(--paper);
+      border-color: var(--gold-main);
+      box-shadow: 0 10px 30px rgba(232, 156, 49, 0.2);
+    }
+
+    .pay-card-badge {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-bright) 100%);
+      color: #0f361f;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .pay-card-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      margin-top: 4px;
+    }
+
+    [data-theme="dark"] .pay-card-label {
+      color: var(--gold-bright);
+    }
+
+    .pay-card-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary-green);
+      line-height: 1.2;
+    }
+
+    [data-theme="dark"] .pay-card-value {
+      color: var(--gold-bright);
+    }
+
+    .pay-card-value span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .pay-card-detail {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+
+    }
+
+    /* Recurring Maintenance Block */
+    section.block.recurring {
+      background: var(--paper-subtle);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      margin-top: 48px;
+      position: relative;
+      box-shadow: var(--shadow-md), 0 0 20px var(--gold-glow);
+    }
+
+    .recurring .block-heading {
+      border-bottom-color: var(--gold-main);
+    }
+
+    .recurring .block-heading h2 {
+      color: var(--gold-deep);
+    }
+
+    [data-theme="dark"] .recurring .block-heading h2 {
+      color: var(--gold-bright);
+    }
+
+    .recurring-content {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .note-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .note-list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .note-list li::before {
+      content: "\f00c";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      top: 2px;
+    }
+
+    .recurring-price-tag {
+      background: var(--paper);
+      border: 2px solid var(--gold-border);
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(232, 156, 49, 0.12);
+    }
+
+    .recurring-price-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold-deep);
+    }
+
+    [data-theme="dark"] .recurring-price-value {
+      color: var(--gold-bright);
+    }
+
+    .recurring-price-period {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Commercial Terms */
+    .terms {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .term-box {
+      background: var(--paper-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .term-box h3 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    [data-theme="dark"] .term-box h3 {
+      color: var(--gold-bright);
+    }
+
+    .term-box p {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Sign-off Section */
+    .signoff {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .sig-card {
+      background: var(--paper-subtle);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--gold-main);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .sig-line-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 24px;
+    }
+
+    .sig-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .sig-role {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Mobile Design */
+    @media (max-width: 820px) {
+      body {
+        padding: 12px 10px 100px;
+      }
+
+      .floating-bar {
+        width: calc(100% - 24px);
+        max-width: 440px;
+        padding: 6px 12px;
+        justify-content: space-around;
+        bottom: 16px;
+      }
+
+      .bar-btn {
+        font-size: 0.78rem;
+        padding: 8px 12px;
+      }
+
+      .band {
+        padding: 28px 20px 24px;
+      }
+
+      .band-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .doc-meta {
+        text-align: left;
+        width: 100%;
+        border-top: 1px dashed rgba(255, 255, 255, 0.2);
+        padding-top: 14px;
+        margin-top: 4px;
+      }
+
+      .doc-meta .doc-title {
+        font-size: 1.25rem;
+      }
+
+      .sheet {
+        padding: 24px 16px 36px;
+      }
+
+      .parties {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px;
+      }
+
+      .intro-box {
+        padding: 16px;
+        font-size: 0.88rem;
+        gap: 12px;
+      }
+
+      .block-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .block-heading h2 {
+        font-size: 1.1rem;
+      }
+
+      .system-card {
+        grid-template-columns: 1fr;
+        border-radius: var(--radius-md);
+      }
+
+      .system-preview-box {
+        height: 210px;
+      }
+
+      .preview-overlay {
+        opacity: 1;
+        background: linear-gradient(180deg, rgba(15, 54, 31, 0.2) 0%, rgba(15, 23, 42, 0.75) 100%);
+      }
+
+      .overlay-btn {
+        transform: translateY(0);
+        font-size: 0.78rem;
+        padding: 8px 14px;
+      }
+
+      .system-info {
+        padding: 18px 16px;
+        gap: 12px;
+      }
+
+      .system-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .system-title-link {
+        font-size: 1.1rem;
+      }
+
+      .subtotal-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 18px 16px;
+      }
+
+      .subtotal-value {
+        font-size: 1.5rem;
+      }
+
+      .pay-options {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .pay-card {
+        padding: 20px 16px;
+      }
+
+      .recurring-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .note-list {
+        grid-template-columns: 1fr;
+      }
+
+      .recurring-price-tag {
+        width: 100%;
+      }
+
+      .terms {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .signoff {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .gallery-3d-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .tilt-card-inner {
+        height: 200px;
+      }
+
+      .foot {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+
+      /* Modal adjustments for Mobile */
+      .modal-content {
+        max-height: 92vh;
+        width: 96vw;
+        border-radius: var(--radius-md);
+      }
+
+      .modal-header {
+        padding: 12px 16px;
+      }
+
+      .modal-header h3 {
+        font-size: 0.95rem;
+      }
+
+      .modal-body {
+        padding: 10px;
+      }
+
+      .action-chip {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-title {
+        font-size: 1.3rem;
+      }
+
+      .brand-mark {
+        width: 52px;
+        height: 52px;
+      }
+
+      .subtotal-value {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* Action Chips & Media Modal */
+    .system-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-chip {
+      background: var(--paper-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .action-chip:hover {
+      background: var(--gold-tint);
+      color: var(--gold-deep);
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    .action-chip.video-chip {
+      background: linear-gradient(135deg, rgba(232, 156, 49, 0.15) 0%, rgba(245, 158, 11, 0.25) 100%);
+      color: var(--gold-deep);
+      border-color: var(--gold-main);
+    }
+
+    [data-theme="dark"] .action-chip.video-chip {
+      color: var(--gold-bright);
+    }
+
+    .action-chip.video-chip:hover {
+      background: var(--gold-main);
+      color: #0f361f;
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    /* Hover Video Preview Styles */
+    .system-preview-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .system-preview-box.is-playing .system-preview-video {
+      opacity: 1;
+    }
+
+    .video-hover-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-bright);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    /* 3D Interactive Gallery */
+    .gallery-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      perspective: 1200px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-3d-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tilt-card {
+      background: var(--paper);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--gold-main);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3), 0 0 25px var(--gold-glow);
+    }
+
+    .tilt-card-inner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      height: 240px;
+      background: #0b1320;
+    }
+
+    .tilt-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tilt-card:hover .tilt-card-img {
+      transform: scale(1.06);
+    }
+
+    .tilt-card-glare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    .tilt-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(15, 23, 42, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      color: #ffffff;
+      transition: var(--transition);
+      z-index: 3;
+    }
+
+    .tilt-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(232, 156, 49, 0.25);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+      width: fit-content;
+      backdrop-filter: blur(4px);
+    }
+
+    .tilt-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+    }
+
+    .tilt-card-sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Modal Lightbox */
+    .media-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .media-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--paper);
+      border: 2px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      max-width: 1000px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px var(--gold-glow);
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 16px 24px;
+      background: var(--paper-subtle);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      line-height: 1;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      color: var(--gold-main);
+      transform: scale(1.15);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #090d16;
+      min-height: 300px;
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .modal-video {
+      width: 100%;
+      max-height: 75vh;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+      .floating-bar, .media-modal, .system-actions {
+        display: none !important;
+      }
+      .page-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+      .system-card {
+        page-break-inside: avoid;
+        border: 1px solid #ccc !important;
+      }
+      .preview-overlay {
+        display: none !important;
+      }
+      .url-badge {
+        border: none !important;
+        background: none !important;
+        padding: 0 !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Action Bar -->
+  <div class="floating-bar">
+    <button class="bar-btn primary-btn" onclick="window.print()">
+      <i class="fas fa-print"></i> Imprimir / Salvar PDF
+    </button>
+    <button class="bar-btn" onclick="toggleTheme()" id="themeBtn">
+      <i class="fas fa-moon"></i> Modo Escuro
+    </button>
+  </div>
+
+  <div class="page-card">
+    <div class="gold-top-stripe"></div>
+
+    <!-- Header Band -->
+    <div class="band">
+      <div class="band-inner">
+        <div class="brand">
+          <div class="brand-mark-wrapper">
+            <img class="brand-mark" src="../frontend/Imgs/logo_M&M_arredondado.png" alt="Logo M&M Cebolas" onerror="this.src='../frontend/Imgs/logo_M&M.jpg'">
+          </div>
+          <div>
+            <div class="brand-title">M&M Cebolas</div>
+            <div class="brand-role">
+              <i class="fas fa-code"></i> Sistemas &amp; Manutenção de Software
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-meta">
+          <div class="doc-badge"><i class="fas fa-check-circle"></i> Entregue em Produção</div>
+          <div class="doc-title">Orçamento nº 2026-07</div>
+          21 de julho de 2026 &nbsp;·&nbsp; Validade: 15 dias
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Sheet -->
+    <div class="sheet">
+
+      <!-- Parties Involved -->
+      <div class="parties">
+        <div>
+          <div class="party-label"><i class="fas fa-user-tie"></i> Prestador de Serviço</div>
+          <div class="party-name">Caio Rodrigues</div>
+          <div class="party-detail">Desenvolvimento de Sistemas sob Medida</div>
+          <div class="party-detail"><i class="fas fa-envelope"></i> caiovix2@gmail.com</div>
+        </div>
+        <div>
+          <div class="party-label"><i class="fas fa-building"></i> Cliente</div>
+          <div class="party-name">M&amp;M Cebolas</div>
+          <div class="party-detail">Portal de Gestão, Site Institucional e Sistema de Identificação</div>
+        </div>
+      </div>
+
+      <!-- Intro Message -->
+      <div class="intro-box">
+        <i class="fas fa-lightbulb intro-icon"></i>
+        <div>
+          Proposta comercial abrangendo os <strong>três sistemas desenvolvidos e já entregues em produção</strong> para a <strong>M&amp;M Cebolas</strong> — contemplando todo o desenvolvimento tecnológico realizado e o plano de suporte e manutenção contínua em servidor dedicado.
+        </div>
+      </div>
+
+      <!-- Block 1: Systems Showcase -->
+      <section class="block">
+        <div class="block-heading">
+          <h2><i class="fas fa-cubes"></i> Desenvolvimento de Sistemas</h2>
+          <span class="tag">3 Sistemas em Produção</span>
+        </div>
+
+        <div class="systems-grid">
+
+          <!-- System 1: Portal de Gestão -->
+          <div class="system-card">
+            <div class="system-preview-box" 
+                 onmouseenter="playHoverVideo(this)" 
+                 onmouseleave="pauseHoverVideo(this)" 
+                 onclick="openMediaModal('video', './video-portal.mp4', 'Portal de Gestão M&M Cebolas — Demonstração em Vídeo')">
+              
+              <img src="./portal.png" alt="Portal de Gestão M&M Cebolas" class="system-preview-img" onerror="this.src='./usuabilidade-portal.png'">
+              <video class="system-preview-video" src="./video-portal.mp4" muted loop playsinline preload="metadata"></video>
+              
+              <span class="video-hover-badge"><i class="fas fa-play"></i> Vídeo ao passar o mouse</span>
+
+              <div class="preview-overlay">
+                <button class="overlay-btn" onclick="openMediaModal('video', './video-portal.mp4', 'Portal de Gestão M&M Cebolas — Demonstração em Vídeo'); event.stopPropagation();">
+                  <i class="fas fa-play-circle"></i> Reproduzir Vídeo
+                </button>
+                <span class="overlay-hint">Clique para assistir em tela cheia com áudio</span>
+              </div>
+            </div>
+            
+            <div class="system-info">
+              <div>
+                <div class="system-header">
+                  <a href="https://portalmmcebolas.com" target="_blank" class="system-title-link">
+                    Portal de Gestão
+                  </a>
+                  <a href="https://portalmmcebolas.com" target="_blank" class="url-badge">
+                    <i class="fas fa-globe"></i> portalmmcebolas.com
+                  </a>
+                </div>
+                <div class="system-desc">
+                  <span class="scope-badge"><i class="fas fa-check"></i> Escopo Completo Entregue</span>
+                  Sistema corporativo de gestão: controle de estoque, compras e vendas; emissão de Nota Fiscal Eletrônica (NFe) integrada à SEFAZ com assinatura digital, XML e DANFE; dashboard financeiro em tempo real; permissões com trilha de auditoria; app desktop nativo Electron (Mac/Windows) e deploy em servidor dedicado.
+                </div>
+                
+                <div class="system-actions">
+                  <button class="action-chip video-chip" onclick="openMediaModal('video', './video-portal.mp4', 'Portal de Gestão — Demonstração em Vídeo')">
+                    <i class="fas fa-play-circle"></i> Assistir Vídeo Demo
+                  </button>
+                  <button class="action-chip" onclick="openMediaModal('img', './portal.png', 'Portal de Gestão — Tela Principal')">
+                    <i class="fas fa-image"></i> Ver Sistema
+                  </button>
+                  <button class="action-chip" onclick="openMediaModal('img', './usuabilidade-portal.png', 'Portal de Gestão — Usabilidade e Operações')">
+                    <i class="fas fa-desktop"></i> Ver Usabilidade
+                  </button>
+                </div>
+              </div>
+              
+              <div class="system-price-box">
+                <span class="system-price-label">Valor do desenvolvimento</span>
+                <span class="system-price-value">R$ 9.500,00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- System 2: Site Institucional (Landing Page) -->
+          <div class="system-card">
+            <div class="system-preview-box" 
+                 onmouseenter="playHoverVideo(this)" 
+                 onmouseleave="pauseHoverVideo(this)" 
+                 onclick="openMediaModal('video', './landing.mp4', 'Site Institucional M&M Cebolas — Demonstração em Vídeo')">
+              
+              <img src="./landing.png" alt="Site Institucional M&M Cebolas" class="system-preview-img" onerror="this.src='./usuabilidade-landing.png'">
+              <video class="system-preview-video" src="./landing.mp4" muted loop playsinline preload="metadata"></video>
+              
+              <span class="video-hover-badge"><i class="fas fa-play"></i> Vídeo ao passar o mouse</span>
+
+              <div class="preview-overlay">
+                <button class="overlay-btn" onclick="openMediaModal('video', './landing.mp4', 'Site Institucional M&M Cebolas — Demonstração em Vídeo'); event.stopPropagation();">
+                  <i class="fas fa-play-circle"></i> Reproduzir Vídeo
+                </button>
+                <span class="overlay-hint">Clique para assistir em tela cheia com áudio</span>
+              </div>
+            </div>
+
+            <div class="system-info">
+              <div>
+                <div class="system-header">
+                  <a href="https://mmcebolas.com" target="_blank" class="system-title-link">
+                    Site Institucional
+                  </a>
+                  <a href="https://mmcebolas.com" target="_blank" class="url-badge">
+                    <i class="fas fa-globe"></i> mmcebolas.com
+                  </a>
+                </div>
+                <div class="system-desc">
+                  <span class="scope-badge"><i class="fas fa-check"></i> Escopo Completo Entregue</span>
+                  Landing page institucional responsiva com direção de arte exclusiva, animações e transições fluidas, seções da empresa (Sobre, Produtos, Estrutura, Depoimentos e Contato), indicador de safra em tempo real sincronizado com o portal, otimização SEO e publicação em domínio próprio.
+                </div>
+
+                <div class="system-actions">
+                  <button class="action-chip video-chip" onclick="openMediaModal('video', './landing.mp4', 'Site Institucional — Demonstração em Vídeo')">
+                    <i class="fas fa-play-circle"></i> Assistir Vídeo Demo
+                  </button>
+                  <button class="action-chip" onclick="openMediaModal('img', './landing.png', 'Site Institucional — Landing Page')">
+                    <i class="fas fa-image"></i> Ver Landing Page
+                  </button>
+                  <button class="action-chip" onclick="openMediaModal('img', './usuabilidade-landing.png', 'Site Institucional — Usabilidade e Seções')">
+                    <i class="fas fa-desktop"></i> Ver Usabilidade
+                  </button>
+                </div>
+              </div>
+
+              <div class="system-price-box">
+                <span class="system-price-label">Valor do desenvolvimento</span>
+                <span class="system-price-value">R$ 1.100,00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- System 3: MM-Iden -->
+          <div class="system-card">
+            <div class="system-preview-box" 
+                 onmouseenter="playHoverVideo(this)" 
+                 onmouseleave="pauseHoverVideo(this)" 
+                 onclick="openMediaModal('video', './video-iden.mp4', 'MM-iden — Demonstração em Vídeo')">
+              
+              <img src="./iden.png" alt="MM-iden Sistema de Identificação" class="system-preview-img" onerror="this.src='./usuabilidade-iden.png'">
+              <video class="system-preview-video" src="./video-iden.mp4" muted loop playsinline preload="metadata"></video>
+              
+              <span class="video-hover-badge"><i class="fas fa-play"></i> Vídeo ao passar o mouse</span>
+
+              <div class="preview-overlay">
+                <button class="overlay-btn" onclick="openMediaModal('video', './video-iden.mp4', 'MM-iden — Demonstração em Vídeo'); event.stopPropagation();">
+                  <i class="fas fa-play-circle"></i> Reproduzir Vídeo
+                </button>
+                <span class="overlay-hint">Clique para assistir em tela cheia com áudio</span>
+              </div>
+            </div>
+
+            <div class="system-info">
+              <div>
+                <div class="system-header">
+                  <a href="https://mmiden.netlify.app" target="_blank" class="system-title-link">
+                    MM-iden — Sistema de Identificação
+                  </a>
+                  <a href="https://mmiden.netlify.app" target="_blank" class="url-badge">
+                    <i class="fas fa-globe"></i> mmiden.netlify.app
+                  </a>
+                </div>
+                <div class="system-desc">
+                  <span class="scope-badge"><i class="fas fa-check"></i> Escopo Completo Entregue</span>
+                  Ferramenta para geração de identificação e etiquetas de produtos com código de barras e QR Code, catálogo de produtos totalmente sincronizado em tempo real com o Portal de Gestão sem necessidade de cadastro duplicado.
+                </div>
+
+                <div class="system-actions">
+                  <button class="action-chip video-chip" onclick="openMediaModal('video', './video-iden.mp4', 'MM-iden — Demonstração em Vídeo')">
+                    <i class="fas fa-play-circle"></i> Assistir Vídeo Demo
+                  </button>
+                  <button class="action-chip" onclick="openMediaModal('img', './iden.png', 'MM-iden — Etiquetas')">
+                    <i class="fas fa-barcode"></i> Ver Etiquetas
+                  </button>
+                  <button class="action-chip" onclick="openMediaModal('img', './usuabilidade-iden.png', 'MM-iden — Usabilidade')">
+                    <i class="fas fa-desktop"></i> Ver Usabilidade
+                  </button>
+                </div>
+              </div>
+
+              <div class="system-price-box">
+                <span class="system-price-label">Valor do desenvolvimento</span>
+                <span class="system-price-value">R$ 1.400,00</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Total Subtotal -->
+        <div class="subtotal-card">
+          <div class="subtotal-label">
+            <i class="fas fa-calculator"></i> Total do Desenvolvimento (3 Sistemas)
+          </div>
+          <div class="subtotal-value">R$ 12.000,00</div>
+        </div>
+      </section>
+
+      <!-- Block: Interactive 3D Illustrative Gallery -->
+      <section class="block gallery-section" style="margin-top: 48px;">
+        <div class="block-heading">
+          <h2><i class="fas fa-photo-video"></i> Galeria de Usabilidade &amp; Identidade Visual</h2>
+          <span class="tag">Mídias Ilustrativas 3D</span>
+        </div>
+
+        <div class="gallery-3d-grid">
+
+          <!-- Image 1: Usabilidade Portal -->
+          <div class="tilt-card" onclick="openMediaModal('img', './usuabilidade-portal.png', 'Usabilidade — Portal de Gestão M&M Cebolas')">
+            <div class="tilt-card-inner">
+              <img src="./usuabilidade-portal.png" alt="Usabilidade Portal de Gestão" class="tilt-card-img">
+              <div class="tilt-card-glare"></div>
+              <div class="tilt-card-overlay">
+                <span class="tilt-card-badge"><i class="fas fa-desktop"></i> Portal de Gestão</span>
+                <div class="tilt-card-title">Usabilidade &amp; Dashboard</div>
+                <div class="tilt-card-sub"><i class="fas fa-search-plus"></i> Passe o mouse em 3D / Clique para expandir</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 2: Usabilidade Landing -->
+          <div class="tilt-card" onclick="openMediaModal('img', './usuabilidade-landing.png', 'Usabilidade — Site Institucional M&M Cebolas')">
+            <div class="tilt-card-inner">
+              <img src="./usuabilidade-landing.png" alt="Usabilidade Site Institucional" class="tilt-card-img">
+              <div class="tilt-card-glare"></div>
+              <div class="tilt-card-overlay">
+                <span class="tilt-card-badge"><i class="fas fa-globe"></i> mmcebolas.com</span>
+                <div class="tilt-card-title">Seções &amp; Direção de Arte</div>
+                <div class="tilt-card-sub"><i class="fas fa-search-plus"></i> Passe o mouse em 3D / Clique para expandir</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 3: Usabilidade MM-iden -->
+          <div class="tilt-card" onclick="openMediaModal('img', './usuabilidade-iden.png', 'Usabilidade — MM-iden Etiquetas')">
+            <div class="tilt-card-inner">
+              <img src="./usuabilidade-iden.png" alt="Usabilidade MM-iden" class="tilt-card-img">
+              <div class="tilt-card-glare"></div>
+              <div class="tilt-card-overlay">
+                <span class="tilt-card-badge"><i class="fas fa-barcode"></i> MM-iden</span>
+                <div class="tilt-card-title">Etiquetas &amp; Código de Barras</div>
+                <div class="tilt-card-sub"><i class="fas fa-search-plus"></i> Passe o mouse em 3D / Clique para expandir</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image 4: Uniforme -->
+          <div class="tilt-card" onclick="openMediaModal('img', './uniforme.png', 'Identidade Visual — Uniforme Oficial da Equipe')">
+            <div class="tilt-card-inner">
+              <img src="./uniforme.png" alt="Uniforme da Equipe M&M Cebolas" class="tilt-card-img">
+              <div class="tilt-card-glare"></div>
+              <div class="tilt-card-overlay">
+                <span class="tilt-card-badge"><i class="fas fa-tshirt"></i> Identidade Visual</span>
+                <div class="tilt-card-title">Uniforme Oficial da Equipe</div>
+                <div class="tilt-card-sub"><i class="fas fa-search-plus"></i> Passe o mouse em 3D / Clique para expandir</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Block 2: Payment Options -->
+      <section class="block">
+        <div class="block-heading">
+          <h2><i class="fas fa-wallet"></i> Formas de Pagamento — Desenvolvimento</h2>
+          <span class="tag">Escolha uma opção</span>
+        </div>
+
+        <div class="pay-options">
+
+          <!-- Option 1 -->
+          <div class="pay-card featured">
+            <span class="pay-card-badge"><i class="fas fa-star"></i> Recomendado</span>
+            <div class="pay-card-label">À vista</div>
+            <div class="pay-card-value">R$ 10.000,00</div>
+            <div class="pay-card-detail">
+              Pagamento único no aceite da proposta — <strong>economia imediata de R$ 2.000,00</strong> sobre o valor total.
+            </div>
+          </div>
+
+          <!-- Option 2 -->
+          <div class="pay-card">
+            <div class="pay-card-label">Entrada + Mensalidades</div>
+            <div class="pay-card-value">
+              R$ 3.000,00
+              <span>+ 9x de R$ 1.000,00</span>
+            </div>
+            <div class="pay-card-detail">
+              Entrada no aceite da proposta e saldo restante parcelado em 9 parcelas mensais fixas sem juros (Total: R$ 12.000,00).
+            </div>
+          </div>
+
+          <!-- Option 3 -->
+          <div class="pay-card">
+            <div class="pay-card-label">Cartão de Crédito (Sem Entrada)</div>
+            <div class="pay-card-value">
+              Até 12x
+              <span>Parcelamento direto no cartão</span>
+            </div>
+            <div class="pay-card-detail">
+              Valor integral de R$ 12.000,00 parcelado em até 12x no cartão. As taxas de parcelamento são calculadas no momento do pagamento pela operadora.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Block 3: Recurring Maintenance -->
+      <section class="block recurring">
+        <div class="block-heading">
+          <h2><i class="fas fa-shield-halved"></i> Manutenção &amp; Suporte Contínuo</h2>
+          <span class="tag">Recorrente Mensal</span>
+        </div>
+
+        <div class="recurring-content">
+          <div>
+            <p style="color: var(--ink-main); font-weight: 600; font-size: 0.95rem;">
+              Plano de suporte prioritário e infraestrutura ativa para os 3 sistemas:
+            </p>
+            <ul class="note-list">
+              <li>Hospedagem e monitoramento 24/7 do servidor dedicado (VPS)</li>
+              <li>Manutenção corretiva rápida e resolução de inconsistências</li>
+              <li>Backups periódicos automatizados do banco de dados</li>
+              <li>Atualização do certificado digital e normas fiscais SEFAZ</li>
+              <li>Suporte técnico prioritário direto via WhatsApp / E-mail</li>
+              <li>Ajustes contínuos e pequenas melhorias nos 3 sistemas</li>
+            </ul>
+          </div>
+
+          <div class="recurring-price-tag">
+            <div class="recurring-price-value">R$ 500,00</div>
+            <div class="recurring-price-period">por mês</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Commercial Terms -->
+      <div class="terms">
+        <div class="term-box">
+          <h3><i class="fas fa-calendar-alt"></i> Vigência</h3>
+          <p>A mensalidade de manutenção inicia-se a partir do mês subsequente ao pagamento da opção inicial escolhida.</p>
+        </div>
+        <div class="term-box">
+          <h3><i class="fas fa-tasks"></i> Novas Demanda</h3>
+          <p>Funcionalidades inéditas ou alterações substanciais fora do escopo entregue serão orçadas separadamente.</p>
+        </div>
+        <div class="term-box">
+          <h3><i class="fas fa-handshake-slash"></i> Cancelamento</h3>
+          <p>A manutenção pode ser pausada ou cancelada a qualquer momento com aviso prévio de 30 dias.</p>
+        </div>
+      </div>
+
+      <!-- Signatures -->
+      <div class="signoff">
+        <div class="sig-card">
+          <div class="sig-line-title">Prestador de Serviço</div>
+          <div class="sig-name">Caio Rodrigues</div>
+          <div class="sig-role">Desenvolvedor de Software</div>
+        </div>
+        <div class="sig-card">
+          <div class="sig-line-title">Cliente — De Acordo</div>
+          <div class="sig-name">M&amp;M Cebolas</div>
+          <div class="sig-role">Aceite e Aprovação da Proposta</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="foot">
+        <span><i class="fas fa-file-contract"></i> Orçamento nº 2026-07 — M&amp;M Cebolas</span>
+        <span>Página 1 / 1</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive Lightbox / Media Modal -->
+  <div id="mediaModal" class="media-modal" onclick="closeMediaModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">Visualização de Mídia</h3>
+        <button class="modal-close" onclick="closeMediaModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Conteúdo dinâmico de Imagem ou Vídeo -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.setAttribute('data-theme', 'light');
+        themeBtn.innerHTML = '<i class="fas fa-moon"></i> Modo Escuro';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeBtn.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+      }
+    }
+
+    function playHoverVideo(boxElement) {
+      const video = boxElement.querySelector('.system-preview-video');
+      if (video) {
+        boxElement.classList.add('is-playing');
+        video.play().catch(err => {
+          console.log('Autoplay indisponível ou bloqueado:', err);
+        });
+      }
+    }
+
+    function pauseHoverVideo(boxElement) {
+      const video = boxElement.querySelector('.system-preview-video');
+      if (video) {
+        boxElement.classList.remove('is-playing');
+        video.pause();
+      }
+    }
+
+    function openMediaModal(type, src, title) {
+      const modal = document.getElementById('mediaModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+
+      modalTitle.innerText = title;
+      
+      if (type === 'img') {
+        modalBody.innerHTML = `<img src="${src}" alt="${title}" class="modal-img">`;
+      } else if (type === 'video') {
+        modalBody.innerHTML = `
+          <video controls autoplay class="modal-video">
+            <source src="${src}" type="video/mp4">
+            <source src="${src}" type="video/quicktime">
+            Seu navegador não suporta a reprodução deste vídeo.
+          </video>`;
+      }
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMediaModal(event) {
+      const modal = document.getElementById('mediaModal');
+      if (!modal) return;
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      const modalBody = document.getElementById('modalBody');
+      if (modalBody) {
+        modalBody.innerHTML = '';
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeMediaModal();
+      }
+    });
+
+    // 3D Tilt Effect on Mouse Move
+    function init3DTilt() {
+      const cards = document.querySelectorAll('.tilt-card');
+
+      cards.forEach(card => {
+        const glare = card.querySelector('.tilt-card-glare');
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -12;
+          const rotateY = ((x - centerX) / centerX) * 12;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+
+          if (glare) {
+            const percentX = (x / rect.width) * 100;
+            const percentY = (y / rect.height) * 100;
+            glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255, 255, 255, 0.35) 0%, transparent 65%)`;
+            glare.style.opacity = '1';
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          card.style.transition = 'transform 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease';
+          if (glare) {
+            glare.style.opacity = '0';
+          }
+        });
+
+        card.addEventListener('mouseenter', () => {
+          card.style.transition = 'none';
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init3DTilt);
+    // Executa também imediatamente caso o DOM já tenha carregado
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      init3DTilt();
+    }
+  </script>
+
+</body>
+</html>
